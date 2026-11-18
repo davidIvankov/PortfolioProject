@@ -35,13 +35,7 @@ export default function Navigation() {
                 window.location.pathname,
               );
             }
-            if (entry.target.id === "action-buttons") {
-              setActionButtonsVisible(true);
-            } else {
-              setActionButtonsVisible(false);
-            }
           }
-          console.log(actionButtonsVisible);
         });
       },
       {
@@ -51,14 +45,31 @@ export default function Navigation() {
     //removes active section when top section is visible
     const topElement = document.getElementById("top");
     if (topElement) observer.observe(topElement);
-    const actionButtonsElement = document.getElementById("action-buttons");
-    if (actionButtonsElement) observer.observe(actionButtonsElement);
 
     sections.forEach(({ id }) => {
       const element = document.getElementById(id);
       if (element) observer.observe(element);
     });
 
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const buttons = document.getElementById("action-buttons");
+
+    if (!buttons) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          setActionButtonsVisible(!(entry.boundingClientRect.bottom <= 0));
+        });
+      },
+      {
+        threshold: 0,
+      },
+    );
+
+    observer.observe(buttons);
     return () => observer.disconnect();
   }, []);
 
