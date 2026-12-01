@@ -1,14 +1,6 @@
-import Link from "next/link";
 import FloatingNav from "./components/layout/FloatingNav";
 import Hero from "./components/layout/hero";
-
-const collabPlanProofPoints = [
-  "Public GitHub repository with client and server structure",
-  "TypeScript-heavy codebase with Vue frontend work",
-  "Authentication, project management, participant roles, and task assignment",
-  "AI-powered task duration suggestions",
-  "Calendar view, notifications, and documented test commands",
-];
+import FeaturedWork from "./components/projects/featuredWork";
 
 const skillGroups = [
   {
@@ -37,51 +29,7 @@ export default function Home() {
       <main className="flex-1 w-full">
         <Hero />
 
-        <section
-          id="featured-work"
-          aria-labelledby="featured-heading"
-          className="mb-20 sm:mb-28 scroll-mt-16 min-h-screen"
-        >
-          <h2
-            id="featured-heading"
-            className="text-2xl font-semibold tracking-tight sm:text-3xl"
-          >
-            Featured Work
-          </h2>
-          <ul className="mt-6 space-y-4">
-            <li>
-              <article className="flex flex-col gap-3 rounded-2xl border border-foreground/10 p-6">
-                <h3 className="border-b border-foreground/10 pb-2 text-lg font-semibold tracking-tight sm:text-xl">
-                  CollabPlan
-                </h3>
-                <p className="text-base leading-relaxed text-foreground/80">
-                  CollabPlan is a collaborative project planning application for
-                  remote teams. It supports secure login and registration,
-                  project creation, participant roles, task assignment,
-                  AI-powered task duration suggestions, notifications, and
-                  calendar-based task visualization.
-                </p>
-                <ul className="mt-6 space-y-4">
-                  {collabPlanProofPoints.map((point) => (
-                    <li key={point} className="flex items-start gap-3">
-                      <span
-                        aria-hidden="true"
-                        className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-foreground/50"
-                      />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/case-studies/ai-meeting-notes"
-                  className="text-sm font-medium text-foreground hover:underline sm:text-base"
-                >
-                  Read the case study →
-                </Link>
-              </article>
-            </li>
-          </ul>
-        </section>
+        <FeaturedWork />
 
         <section
           id="skills"
