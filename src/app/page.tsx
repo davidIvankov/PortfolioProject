@@ -1,26 +1,7 @@
+import AboutMe from "./components/about/aboutMe";
 import FloatingNav from "./components/layout/FloatingNav";
 import Hero from "./components/layout/hero";
 import FeaturedWork from "./components/projects/featuredWork";
-
-const skillGroups = [
-  {
-    title: "Frontend",
-    items: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
-  },
-  {
-    title: "Product",
-    items: ["SaaS UX", "Case studies", "Landing pages", "User flows"],
-  },
-  {
-    title: "Workflow",
-    items: [
-      "AI-assisted development",
-      "Code review",
-      "Deployment",
-      "SEO basics",
-    ],
-  },
-];
 
 export default function Home() {
   return (
@@ -28,34 +9,9 @@ export default function Home() {
       <FloatingNav />
       <main className="flex-1 w-full">
         <Hero />
-
         <FeaturedWork />
 
-        <section
-          id="skills"
-          aria-labelledby="skills-heading"
-          className="mb-20 sm:mb-28 min-h-screen"
-        >
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            Skills
-          </h2>
-          <dl className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-8">
-            {skillGroups.map((group) => (
-              <div key={group.title}>
-                <dt className="text-xs font-semibold uppercase tracking-wider text-foreground/60 sm:text-sm">
-                  {group.title}
-                </dt>
-                <dd className="mt-2">
-                  <ul className="space-y-1 text-base text-foreground/80">
-                    {group.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+        <AboutMe></AboutMe>
 
         <section
           id="contact"
