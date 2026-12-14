@@ -13,10 +13,10 @@ export default function ProjectCard({ project }: { project: Project }) {
     >
       <div
         className="
-    relative z-10 mt-8  lg:mt-0 mb-0 sm:mt-10 mx-auto w-[90%] max-w-[42rem] lg:max-w-[60rem]     [transform:perspective(1000px)_rotateY(-8deg)_rotateZ(1.5deg)]
+    relative z-10 mt-8  lg:mt-0 mb-0 sm:mt-10 mx-auto w-[90%] max-w-2xl lg:max-w-240     transform-[perspective(1000px)_rotateY(-8deg)_rotateZ(1.5deg)]
     transition-transform duration-500 ease-out
-    lg:[transform:perspective(1100px)_rotateY(-9deg)_rotateX(5deg)_rotateZ(-3deg)]
-    lg:hover:[transform:perspective(1100px)_rotateY(-4deg)_rotateX(2deg)_rotateZ(-1deg)]
+    lg:transform-[perspective(1100px)_rotateY(-9deg)_rotateX(5deg)_rotateZ(-3deg)]
+    lg:hover:transform-[perspective(1100px)_rotateY(-4deg)_rotateX(2deg)_rotateZ(-1deg)]
     motion-reduce:transition-none
   "
       >

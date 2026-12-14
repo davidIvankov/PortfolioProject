@@ -91,6 +91,7 @@ sm:bottom-auto sm:top-4
       : "translate-y-0 opacity-100"
   }
   transition- duration-300 ease-in-out motion-reduce:transition-none
+  w-
   `}
     >
       <nav
@@ -113,6 +114,7 @@ sm:bottom-auto sm:top-4
                 className={`
             rounded-full min-h-11	px-2.5 sm:px-4 py-3 text-xs sm:text-sm font-semibold
             transition-colors duration-200
+            whitespace-nowrap
             ${
               activeSection === id
                 ? "bg-accent/20 text-accent font-bold"
