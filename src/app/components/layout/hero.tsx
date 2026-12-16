@@ -69,6 +69,9 @@ export default function Hero() {
           >
             <Image
               loading="eager"
+              style={{
+                borderRadius: "10px",
+              }}
               src="/images/projects/collabplan/calendar.png"
               alt="CollabPlan calendar interface"
               width={1200}

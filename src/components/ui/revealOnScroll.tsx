@@ -3,7 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
-export default function RevealOnScroll({ children }: { children: ReactNode }) {
+export default function RevealOnScroll({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -37,6 +43,7 @@ export default function RevealOnScroll({ children }: { children: ReactNode }) {
         transition-all
         duration-700 ease-out
         ${isVisible ? "translate-y-0 opacity-100" : "translate-y-20 opacity-0"}
+        ${className}
       `}
     >
       {children}
