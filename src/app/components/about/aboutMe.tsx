@@ -31,10 +31,10 @@ export default function AboutMe() {
        lg:items-center
        "
     >
-      <div className="flex flex-col gap-2 border-b border-indigo-500/10 pb-0 sm:flex-row">
+      <div className="flex flex-col gap-2 border-b border-indigo-500/10 pb-0 sm:flex-row ">
         <div
-          className="flex flex-col gap-2  sm:w-2/3
-       lg:gap-0"
+          className="flex flex-col gap-2  sm:w-1/2
+       lg:gap-0 lg:pt-20 sm:pt-20"
         >
           <p
             className="bg-linear-to-r
@@ -45,7 +45,7 @@ export default function AboutMe() {
             GET TO KNOW ME
           </p>
           <RevealOnScroll>
-            <h2 className="mt-4 text-4xl font-semibold leading-tight tracking-tighter lg:text-6xl sm:text-5xl sm:pb-8">
+            <h2 className="mt-2 text-4xl pb-6 font-semibold leading-tight tracking-tighter lg:text-6xl sm:text-5xl sm:pb-4">
               About me
               <span className="text-indigo-500">.</span>
             </h2>
@@ -90,23 +90,25 @@ export default function AboutMe() {
         <h3 className="text-2xl font-semibold leading-relaxed tracking-wide lg:text-3xl">
           Outside of coding<span className="text-indigo-500">.</span>
         </h3>
-        <div className="grid w-full grid-cols-2 gap-4 sm:grid-cols-4">
-          {hobbies.map((hobby) => (
-            <div
-              key={hobby.name}
-              className="flex flex-col items-center justify-center
+        <RevealOnScroll>
+          <div className="grid w-full grid-cols-2 gap-4 sm:grid-cols-4">
+            {hobbies.map((hobby) => (
+              <div
+                key={hobby.name}
+                className="flex flex-col items-center justify-center
         rounded-2xl border border-white/10
         bg-[#1D1B28] p-4  md:py-6 lg:py-8"
-            >
-              <p className="text-4xl font-light leading-relaxed tracking-wide lg:text-5xl">
-                {hobby.icon}
-              </p>
-              <p className="text-lg font-light leading-relaxed tracking-wide lg:text-xl">
-                {hobby.name}
-              </p>
-            </div>
-          ))}
-        </div>
+              >
+                <p className="text-4xl font-light leading-relaxed tracking-wide lg:text-5xl">
+                  {hobby.icon}
+                </p>
+                <p className="text-lg font-light leading-relaxed tracking-wide lg:text-xl">
+                  {hobby.name}
+                </p>
+              </div>
+            ))}
+          </div>
+        </RevealOnScroll>
       </div>
     </section>
   );
