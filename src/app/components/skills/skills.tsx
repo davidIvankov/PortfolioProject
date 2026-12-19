@@ -34,23 +34,7 @@ export default function Skills() {
           Tap a highlighted skill to see where I used it.
         </h3>
       </RevealOnScroll>
-      <div className="flex flex-col gap-4 w-full">
-        {hobbies.map((hobby) => (
-          <div
-            key={hobby.name}
-            className="flex flex-col items-center justify-center
-        rounded-2xl border border-white/10
-        bg-[#1D1B28] p-4  md:py-6 lg:py-8"
-          >
-            <p className="text-4xl font-light leading-relaxed tracking-wide lg:text-5xl">
-              {hobby.icon}
-            </p>
-            <p className="text-lg font-light leading-relaxed tracking-wide lg:text-xl">
-              {hobby.name}
-            </p>
-          </div>
-        ))}
-      </div>
+      <div className="flex flex-col gap-4 w-full"></div>
     </section>
   );
 }

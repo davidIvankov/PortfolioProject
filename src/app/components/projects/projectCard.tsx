@@ -1,8 +1,14 @@
-import { Project } from "@/app/types/project";
+"use client";
+import { FeaturedProject } from "@/app/types/project";
 import { Safari } from "@/components/ui/safari";
 import { CalendarDays, Star, ExternalLink, FileText } from "lucide-react";
+import { skillCategories, SkillId } from "@/app/data/skills";
+import { useState } from "react";
 
-export default function ProjectCard({ project }: { project: Project }) {
+export default function ProjectCard({ project }: { project: FeaturedProject }) {
+  const [displayedSkill, setDisplayedSkill] = useState<SkillId[]>(
+    project.skillIds.slice(0, 6),
+  );
   return (
     <article
       className="relative isolate w-full overflow-hidden
@@ -49,7 +55,7 @@ export default function ProjectCard({ project }: { project: Project }) {
           />
         </div>
       </div>
-      <div className="flex flex-col gap-5 lg:h-full  px-5 lg:px-0 pb-6 pt-5 sm:px-7 lg:justify-center">
+      <div className="flex flex-col gap-5 lg:h-full  px-5 lg:px-0 pb-6 pt-5 sm:px-7 lg:justify-center lg:w-2/3">
         {/* Project title and featured badge */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -75,14 +81,37 @@ export default function ProjectCard({ project }: { project: Project }) {
 
         {/* Technologies */}
         <div className="flex flex-wrap gap-2">
-          {project.technologies.map((tech) => (
-            <span
-              key={tech}
-              className="rounded-full bg-white/10 px-3 py-1.5 text-sm text-slate-200 lg:text-base"
+          {displayedSkill
+            .map((skillId) => {
+              const skillName = skillCategories
+                .find((category) =>
+                  category.skills.some((skill) => skill.id === skillId),
+                )
+                ?.skills.find((skill) => skill.id === skillId)?.name;
+              return skillName;
+            })
+            .map((skillName) => (
+              <span
+                key={skillName}
+                className="rounded-full bg-white/10 px-3 py-1.5 text-sm text-slate-200 lg:text-base"
+              >
+                {skillName}
+              </span>
+            ))}
+          {project.skillIds.length > 6 && (
+            <button
+              onClick={() =>
+                setDisplayedSkill(
+                  displayedSkill.length > 6
+                    ? displayedSkill.slice(0, 6)
+                    : project.skillIds,
+                )
+              }
+              className="rounded-full border border-slate-500/60 px-3 py-1.5 text-sm text-slate-200 lg:text-base hover:bg-white/10 transition-colors"
             >
-              {tech}
-            </span>
-          ))}
+              {displayedSkill.length > 6 ? "Show less" : "..."}
+            </button>
+          )}
         </div>
 
         {/* Actions */}

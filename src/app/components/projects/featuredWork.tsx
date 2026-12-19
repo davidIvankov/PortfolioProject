@@ -45,13 +45,15 @@ export default function FeaturedWork() {
         </div>
       </RevealOnScroll>
       <ul className="flex mx-auto max-w-7xl flex-col gap-8 px-4 sm:px-12">
-        {projects.map((project) => (
-          <RevealOnScroll key={project.id}>
-            <li>
-              <ProjectCard project={project} />
-            </li>
-          </RevealOnScroll>
-        ))}
+        {projects
+          .filter((project) => project.featured)
+          .map((project) => (
+            <RevealOnScroll key={project.id}>
+              <li>
+                <ProjectCard project={project} />
+              </li>
+            </RevealOnScroll>
+          ))}
       </ul>
     </section>
   );

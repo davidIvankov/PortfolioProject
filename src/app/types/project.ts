@@ -1,9 +1,22 @@
-export type Project = {
+import type { SkillId } from "../data/skills";
+
+type BaseProject = {
   id: string;
-  title: string;
+  name: string;
   description: string;
-  image: string;
-  imageAlt: string;
-  projectUrl: string;
-  technologies: string[];
+  technologies: SkillId[];
+  githubUrl?: string;
+  liveUrl?: string;
 };
+
+export type FeaturedProject = BaseProject & {
+  featured: true;
+  image: string;
+  caseStudyUrl: string;
+};
+
+export type OtherProject = BaseProject & {
+  featured: false;
+};
+
+export type Project = FeaturedProject | OtherProject;
