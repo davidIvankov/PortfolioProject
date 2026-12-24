@@ -1,22 +1,22 @@
-import type { SkillId } from "../data/skills";
+import type { SkillId } from "@/app/data/skills";
 
 type BaseProject = {
   id: string;
-  name: string;
+  title: string;
   description: string;
-  technologies: SkillId[];
-  githubUrl?: string;
-  liveUrl?: string;
+  skillIds: SkillId[];
 };
 
 export type FeaturedProject = BaseProject & {
   featured: true;
   image: string;
-  caseStudyUrl: string;
+  imageAlt: string;
+  projectUrl: string;
 };
 
-export type OtherProject = BaseProject & {
+export type NonFeaturedProject = BaseProject & {
   featured: false;
+  projectUrl?: string;
 };
 
-export type Project = FeaturedProject | OtherProject;
+export type Project = FeaturedProject | NonFeaturedProject;

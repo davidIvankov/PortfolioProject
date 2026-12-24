@@ -5,6 +5,7 @@ export type Skill = {
   id: string;
   name: string;
   icon: IconType;
+  color: string;
 };
 
 export type SkillCategory = {

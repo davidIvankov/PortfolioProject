@@ -2,6 +2,7 @@ import AboutMe from "./components/about/aboutMe";
 import FloatingNav from "./components/layout/FloatingNav";
 import Hero from "./components/layout/hero";
 import FeaturedWork from "./components/projects/featuredWork";
+import Skills from "./components/skills/skills";
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
 
         <AboutMe></AboutMe>
 
+        <Skills />
         <section
           id="contact"
           aria-labelledby="contact-heading"

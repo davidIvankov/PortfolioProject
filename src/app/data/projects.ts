@@ -1,6 +1,6 @@
 import type { Project } from "@/app/types/project";
 
-export const projects: Project[] = [
+export const projects = [
   {
     id: "collabplan",
     featured: true,
@@ -22,7 +22,6 @@ export const projects: Project[] = [
       "css",
       "rest-api",
       "zod",
-      "sql",
       "kysely",
       "git",
       "github",
@@ -49,6 +48,8 @@ export const projects: Project[] = [
       "github",
     ],
   },
-];
+] as const satisfies readonly Project[];
 
 export const featuredProjects = projects.filter((project) => project.featured);
+
+export type ProjectId = (typeof projects)[number]["id"];
