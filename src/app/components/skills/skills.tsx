@@ -1,92 +1,104 @@
 "use client";
-import RevealOnScroll from "@/components/ui/revealOnScroll";
-import { skillCategories, SkillId } from "@/app/data/skills";
-import SkillCategoryCard from "./skillCategoryCard";
+
 import { useState } from "react";
-import { projects } from "@/app/data/projects";
-import type { ProjectId } from "@/app/data/projects";
+import RevealOnScroll from "@/components/ui/revealOnScroll";
+import { skillCategories, type SkillId } from "@/app/data/skills";
+import { projects, type ProjectId } from "@/app/data/projects";
+import SkillCategoryCard from "./skillCategoryCard";
+
+const interactiveSkillsIds = Array.from(
+  new Set<SkillId>(
+    projects.flatMap((project): readonly SkillId[] => project.skillIds),
+  ),
+);
 
 export default function Skills() {
   const [selectedSkillId, setSelectedSkillId] = useState<SkillId | null>(null);
-  const [heighlightedSkillIds, setHeighlightedSkillIds] = useState<SkillId[]>(
-    [],
-  );
+
+  const [highlightedProjectId, setHighlightedProjectId] =
+    useState<ProjectId | null>(null);
+
+  const highlightedSkillIds: SkillId[] = [
+    ...(projects.find((project) => project.id === highlightedProjectId)
+      ?.skillIds ?? []),
+  ];
 
   const handleSkillClick = (skillId: SkillId) => {
-    if (selectedSkillId === skillId) {
-      setSelectedSkillId(null);
-      return;
-    }
-    setSelectedSkillId(skillId);
+    setSelectedSkillId((previousId) =>
+      previousId === skillId ? null : skillId,
+    );
+
+    setHighlightedProjectId(null);
   };
 
   const handleSkillHighlight = (projectId: ProjectId) => {
-    const newHeighlightedSkillIds = projects.find(
-      (project) => project.id === projectId,
-    )?.skillIds;
-
-    if (newHeighlightedSkillIds) {
-      setHeighlightedSkillIds(newHeighlightedSkillIds);
-    }
+    setHighlightedProjectId((previousId) =>
+      previousId === projectId ? null : projectId,
+    );
   };
-
-  const interactiveSkillsIds = Array.from(
-    new Set(projects.flatMap((project) => project.skillIds)),
-  );
 
   return (
     <section
       id="skills"
-      className="
-    w-full pb-12
-    bg-[#151321]
-    bg-[radial-gradient(ellipse_at_0%_0%,#221B3A_0%,transparent_60%),radial-gradient(ellipse_at_100%_100%,#1A2338_0%,transparent_60%)]"
+      aria-labelledby="skills-heading"
+      className="w-full
+        bg-[#151321]
+        bg-[radial-gradient(ellipse_at_0%_0%,#221B3A_0%,transparent_60%),radial-gradient(ellipse_at_100%_100%,#1A2338_0%,transparent_60%)]"
     >
       <div
         className="mx-auto flex w-full max-w-7xl flex-col
-      items-start
-      px-4 py-12
-      sm:px-12 sm:py-20
-      lg:py-12"
+          items-start
+          px-4 py-12
+          sm:px-12
+          md:py-16
+          lg:px-12 lg:py-24"
       >
         <p
           className="bg-linear-to-r
-        from-indigo-500 via-indigo-400 to-violet-300
-        bg-clip-text text-transparent
-        text-sm font-semibold uppercase tracking-widest"
+            from-indigo-500 via-indigo-400 to-violet-300
+            bg-clip-text text-transparent
+            text-sm font-semibold uppercase tracking-widest"
         >
           WHAT I USE
         </p>
 
-        <RevealOnScroll className="pb-8">
+        <RevealOnScroll className="pb-8 lg:pb-10">
           <h2
+            id="skills-heading"
             className="mt-2 pb-4
-          text-4xl font-semibold leading-tight tracking-tighter
-          sm:text-5xl lg:text-6xl"
+              text-4xl font-semibold leading-tight tracking-tighter
+              sm:text-5xl
+              lg:text-6xl"
           >
             Technical skills<span className="text-indigo-500">.</span>
           </h2>
 
           <p
             className="text-base font-normal leading-relaxed
-          text-zinc-400
-          sm:text-lg lg:text-xl"
+              text-zinc-400
+              sm:text-lg
+              lg:text-xl"
           >
-            Tap a highlighted skill to see where I used it.
+            Select a highlighted skill to see where I used it.
           </p>
         </RevealOnScroll>
 
-        <div className="flex w-full flex-col gap-4">
+        <div
+          className="grid w-full grid-cols-1 gap-4
+            md:grid-cols-2 md:items-stretch md:gap-5
+            lg:gap-6"
+        >
           {skillCategories.map((category) => (
-            <SkillCategoryCard
-              key={category.name}
-              category={category}
-              interactiveSkillsIds={interactiveSkillsIds}
-              selectedSkillId={selectedSkillId}
-              onSkillSelect={handleSkillClick}
-              heighlightedSkillIds={heighlightedSkillIds}
-              onSkillHighlight={handleSkillHighlight}
-            />
+            <RevealOnScroll key={category.name} className="h-full min-w-0">
+              <SkillCategoryCard
+                category={category}
+                interactiveSkillsIds={interactiveSkillsIds}
+                selectedSkillId={selectedSkillId}
+                onSkillSelect={handleSkillClick}
+                heighlightedSkillIds={highlightedSkillIds}
+                onSkillHighlight={handleSkillHighlight}
+              />
+            </RevealOnScroll>
           ))}
         </div>
       </div>

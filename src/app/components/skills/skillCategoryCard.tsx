@@ -29,7 +29,7 @@ export default function SkillCategoryCard({
     <div
       className="flex flex-col gap-5
     rounded-2xl border border-white/10
-    bg-[#1D1B28]/60 p-5"
+    bg-[#1D1B28]/60 p-5 h-full"
     >
       <h3
         className="flex items-center gap-3
@@ -37,7 +37,8 @@ export default function SkillCategoryCard({
       text-zinc-100"
       >
         <category.icon
-          className="size-6.5 shrink-0 text-indigo-400"
+          className="size-6.5 shrink-0 text-indigo-400
+  lg:size-8"
           strokeWidth={2}
           aria-hidden="true"
         />
@@ -45,7 +46,11 @@ export default function SkillCategoryCard({
         {category.name}
       </h3>
 
-      <div className="flex flex-wrap gap-3">
+      <div
+        className="flex flex-wrap gap-3
+  md:gap-2.5
+  lg:gap-3"
+      >
         {category.skills.map((skill) =>
           interactiveSkillsIds.includes(skill.id) ? (
             <SkillBadge
@@ -65,7 +70,7 @@ export default function SkillCategoryCard({
           ),
         )}
       </div>
-      <ul>
+      <ul className="flex flex-col gap-3 lg:mt-auto">
         {displayProjectPreview &&
           projects
             .filter((project) =>
