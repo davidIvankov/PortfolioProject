@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const sections = [
@@ -107,12 +108,19 @@ sm:bottom-auto sm:top-4
       >
         <a
           href="#hero"
-          className="text-lg px-2 py-2 sm:text-3xl sm:px-6 sm:py-3 font-bold"
+          aria-label="David Ivankov, back to top"
+          className="flex shrink-0 items-center px-1.5 py-1 sm:px-2 sm:py-2"
           onClick={() => {
             document.getElementById("hero")?.scrollIntoView();
           }}
         >
-          DI<span className="text-accent">.</span>
+          <Image
+            src="di-logo.svg"
+            alt=""
+            width={242}
+            height={100}
+            className="h-6 w-[58px] max-w-none shrink-0 sm:h-7 sm:w-[68px]"
+          />
         </a>
         <div className="mx-0.5 h-5 w-px sm:mx-1 sm:h-6 bg-white/20" />
         <ul className="flex items-center gap-0.5 sm:gap-1 text-sm font-medium text-foreground/60 sm:text-base">
@@ -122,7 +130,7 @@ sm:bottom-auto sm:top-4
                 href={`#${id}`}
                 aria-current={activeSection === id ? "location" : undefined}
                 className={`
-            rounded-full min-h-11	px-2.5 sm:px-4 py-3 text-xs sm:text-sm font-semibold
+            rounded-full min-h-11 px-1.5 sm:px-4 py-3 text-xs sm:text-sm font-semibold
             transition-colors duration-200
             whitespace-nowrap
             ${

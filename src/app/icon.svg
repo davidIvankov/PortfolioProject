@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="David Ivankov">
+  <rect width="64" height="64" rx="12" fill="#151321"/>
+  <path fill="#615fff" d="M4 5h14v54H4Z"/>
+  <path fill="#f6f5f8" d="M22 5h11a27 27 0 0 1 0 54H22V46h11a14 14 0 0 0 0-28H22Z"/>
+</svg>
