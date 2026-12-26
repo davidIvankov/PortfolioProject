@@ -5,7 +5,7 @@ import Image from "next/image";
 export default function Hero() {
   return (
     <section
-      id="top"
+      id="hero"
       aria-labelledby="hero-heading"
       className="mx-auto min-h-screen flex flex-col justify-center w-full max-w-7xl px-4 py-16 sm:px-12 sm:py-24 lg:px-8 "
     >

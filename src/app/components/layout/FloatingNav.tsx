@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const sections = [
@@ -22,21 +21,11 @@ export default function Navigation() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setActiveSection(entry.target.id);
-            if (
-              sections.map((section) => section.id).includes(entry.target.id)
-            ) {
-              window.history.replaceState(
-                window.history.state,
-                "",
-                `#${entry.target.id}`,
-              );
-            } else {
-              window.history.replaceState(
-                window.history.state,
-                "",
-                window.location.pathname,
-              );
-            }
+            window.history.replaceState(
+              window.history.state,
+              "",
+              `#${entry.target.id}`,
+            );
           }
         });
       },
@@ -45,7 +34,7 @@ export default function Navigation() {
       },
     );
     //removes active section when top section is visible
-    const topElement = document.getElementById("top");
+    const topElement = document.getElementById("hero");
     if (topElement) observer.observe(topElement);
 
     sections.forEach(({ id }) => {
@@ -116,17 +105,20 @@ sm:bottom-auto sm:top-4
         className="mx-auto w-full max-w-3xl  flex items-center justify-between"
         aria-label="Primary"
       >
-        <Link
-          href="#top"
+        <a
+          href="#hero"
           className="text-lg px-2 py-2 sm:text-3xl sm:px-6 sm:py-3 font-bold"
+          onClick={() => {
+            document.getElementById("hero")?.scrollIntoView();
+          }}
         >
           DI<span className="text-accent">.</span>
-        </Link>
+        </a>
         <div className="mx-0.5 h-5 w-px sm:mx-1 sm:h-6 bg-white/20" />
         <ul className="flex items-center gap-0.5 sm:gap-1 text-sm font-medium text-foreground/60 sm:text-base">
           {sections.map(({ id, label }) => (
             <li key={id}>
-              <Link
+              <a
                 href={`#${id}`}
                 aria-current={activeSection === id ? "location" : undefined}
                 className={`
@@ -141,7 +133,7 @@ sm:bottom-auto sm:top-4
           `}
               >
                 {label}
-              </Link>
+              </a>
             </li>
           ))}
         </ul>

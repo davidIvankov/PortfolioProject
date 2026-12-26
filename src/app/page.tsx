@@ -4,6 +4,7 @@ import Footer from "./components/layout/footer";
 import Hero from "./components/layout/hero";
 import FeaturedWork from "./components/projects/featuredWork";
 import Skills from "./components/skills/skills";
+import Contact from "./components/contact/contact";
 
 export default function Home() {
   return (
@@ -16,6 +17,8 @@ export default function Home() {
         <AboutMe></AboutMe>
 
         <Skills />
+
+        <Contact />
       </main>
       <Footer />
     </>
