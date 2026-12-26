@@ -14,6 +14,7 @@ export default function Navigation() {
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [actionButtonsVisible, setActionButtonsVisible] =
     useState<boolean>(true);
+  const [isFooterVisible, setIsFooterVisible] = useState<boolean>(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -74,6 +75,22 @@ export default function Navigation() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const footer = document.getElementById("back-to-top");
+
+    if (!footer) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsFooterVisible(entry.isIntersecting);
+    });
+
+    observer.observe(footer);
+
+    return () => observer.disconnect();
+  }, []);
+
+  const isNavigationVisible = !actionButtonsVisible && !isFooterVisible;
+
   return (
     <header
       className={`  fixed bottom-[calc(1rem+env(safe-area-inset-bottom))]
@@ -87,9 +104,9 @@ sm:bottom-auto sm:top-4
   shadow-[0_8px_40px_rgba(0,0,0,0.4)]
   backdrop-blur-3xl
   ${
-    actionButtonsVisible
-      ? "translate-y-[calc(100%+4rem)] sm:-translate-y-[calc(100%+4rem)] opacity-0 pointer-events-none"
-      : "translate-y-0 opacity-100"
+    isNavigationVisible
+      ? "translate-y-0 opacity-100"
+      : "translate-y-[calc(100%+4rem)] sm:-translate-y-[calc(100%+4rem)] opacity-0 pointer-events-none"
   }
   transition- duration-300 ease-in-out motion-reduce:transition-none
   w-
