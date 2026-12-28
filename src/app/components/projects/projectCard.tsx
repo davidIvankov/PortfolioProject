@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { FeaturedProject } from "@/app/types/project";
 import { Safari } from "@/components/ui/safari";
 import { CalendarDays, Star, ExternalLink, FileText } from "lucide-react";
@@ -124,13 +125,13 @@ export default function ProjectCard({ project }: { project: FeaturedProject }) {
             <ExternalLink className="size-4 shrink-0" />
           </a>
 
-          <a
-            href="#"
+          <Link
+            href={`/case-studies/${project.id}`}
             className="flex min-w-0 items-center justify-center gap-2 rounded-xl border border-slate-500/60 px-3 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
           >
             Case study
             <FileText className="size-4 shrink-0" />
-          </a>
+          </Link>
         </div>
       </div>
     </article>
