@@ -10,6 +10,7 @@ type BaseProject = {
 export type FeaturedProject = BaseProject & {
   featured: true;
   image: string;
+  githubUrl: string;
   imageAlt: string;
   projectUrl: string;
 };

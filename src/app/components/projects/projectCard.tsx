@@ -1,15 +1,10 @@
-"use client";
 import Link from "next/link";
 import { FeaturedProject } from "@/app/types/project";
 import { Safari } from "@/components/ui/safari";
 import { CalendarDays, Star, ExternalLink, FileText } from "lucide-react";
-import { skillCategories, SkillId } from "@/app/data/skills";
-import { useState } from "react";
+import ProjectCardSkills from "../layout/projectCardSkills";
 
 export default function ProjectCard({ project }: { project: FeaturedProject }) {
-  const [displayedSkill, setDisplayedSkill] = useState<SkillId[]>(
-    project.skillIds.slice(0, 6),
-  );
   return (
     <article
       className="relative isolate w-full overflow-hidden
@@ -80,48 +75,15 @@ export default function ProjectCard({ project }: { project: FeaturedProject }) {
           {project.description}
         </p>
 
-        {/* Technologies */}
-        <div className="flex flex-wrap gap-2">
-          {displayedSkill
-            .map((skillId) => {
-              const skillName = skillCategories
-                .find((category) =>
-                  category.skills.some((skill) => skill.id === skillId),
-                )
-                ?.skills.find((skill) => skill.id === skillId)?.name;
-              return skillName;
-            })
-            .map((skillName) => (
-              <span
-                key={skillName}
-                className="rounded-full bg-white/10 px-3 py-1.5 text-sm text-slate-200 lg:text-base"
-              >
-                {skillName}
-              </span>
-            ))}
-          {project.skillIds.length > 6 && (
-            <button
-              onClick={() =>
-                setDisplayedSkill(
-                  displayedSkill.length > 6
-                    ? displayedSkill.slice(0, 6)
-                    : project.skillIds,
-                )
-              }
-              className="rounded-full border border-slate-500/60 px-3 py-1.5 text-sm text-slate-200 lg:text-base hover:bg-white/10 transition-colors"
-            >
-              {displayedSkill.length > 6 ? "Show less" : "..."}
-            </button>
-          )}
-        </div>
-
+        <ProjectCardSkills project={project} />
         {/* Actions */}
         <div className="grid grid-cols-2 gap-3 pt-2">
           <a
-            href="#"
+            href={project.projectUrl}
+            target="_blank"
             className="flex min-w-0 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-3 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-500"
           >
-            View project
+            Live demo
             <ExternalLink className="size-4 shrink-0" />
           </a>
 

@@ -115,7 +115,7 @@ sm:bottom-auto sm:top-4
           }}
         >
           <Image
-            src="di-logo.svg"
+            src="/di-logo.svg"
             alt=""
             width={242}
             height={100}
