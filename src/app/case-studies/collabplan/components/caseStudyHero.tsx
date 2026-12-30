@@ -58,9 +58,7 @@ export default function CaseStudyHero({
               {sections.map(({ id, label }) => (
                 <li key={id}>
                   <a
-                    onClick={(e) => {
-                      detailsRef.current?.removeAttribute("open");
-                    }}
+                    onClick={() => detailsRef.current?.removeAttribute("open")}
                     href={`#${id}`}
                     className="flex min-h-11 items-center px-4 text-sm font-medium text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
                   >

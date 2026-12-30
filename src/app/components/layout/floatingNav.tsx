@@ -47,7 +47,7 @@ export default function FloatingNav({
     });
 
     return () => observer.disconnect();
-  }, []);
+  });
 
   useEffect(() => {
     const buttons = document.getElementById("action-buttons");
@@ -122,7 +122,7 @@ sm:bottom-auto sm:top-4
               alt=""
               width={242}
               height={100}
-              className="h-6 w-[58px] max-w-none shrink-0 sm:h-7 sm:w-[68px]"
+              className="h-6 w-14.5 max-w-none shrink-0 sm:h-7 sm:w-17"
             />
           </Link>
           <div className="mx-0.5 h-5 w-px sm:mx-1 sm:h-6 bg-white/20" />
