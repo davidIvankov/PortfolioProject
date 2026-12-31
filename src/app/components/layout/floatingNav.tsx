@@ -153,7 +153,7 @@ sm:bottom-auto sm:top-4
         ) : (
           <div className="flex items-center">
             <details className="relative lg:hidden">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground md:hidden [&::-webkit-details-marker]:hidden">
                 {sections.find(({ id }) => id === activeSection)?.label ??
                   "Sections"}
                 <ChevronUp className="size-4 shrink-0" aria-hidden="true" />
@@ -176,7 +176,7 @@ sm:bottom-auto sm:top-4
                 ))}
               </ul>
             </details>
-            <ul className="hidden lg:flex items-center gap-0.5 sm:gap-1 text-sm font-medium text-foreground/60 sm:text-base">
+            <ul className="hidden md:flex items-center gap-0.5 sm:gap-1 text-sm font-medium text-foreground/60 sm:text-base">
               {sections.map(({ id, label }) => (
                 <li key={id}>
                   <a
