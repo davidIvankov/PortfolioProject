@@ -5,6 +5,7 @@ import { FeaturedProject } from "@/app/types/project";
 import { Section } from "@/app/types/sections";
 import FloatingNav from "@/app/components/layout/floatingNav";
 import Features from "./components/features";
+import Engineering from "./components/engineering/engineering";
 
 const caseStudySections: Section[] = [
   { id: "overview", label: "Overview" },
@@ -24,6 +25,7 @@ export default function CollabPlanPage() {
         <CaseStudyHero project={project} sections={caseStudySections} />
         <Overview />
         <Features />
+        <Engineering />
       </main>
     </>
   );
