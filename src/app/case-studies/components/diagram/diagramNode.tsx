@@ -5,7 +5,8 @@ export default function DiagramNode({
   title,
   subtitle,
   highlighted = false,
-}: DiagramNodeElement) {
+  wrapSubtitle = false,
+}: DiagramNodeElement & { wrapSubtitle?: boolean }) {
   return (
     <div
       className={`flex w-full flex-col items-center justify-center gap-1.5 rounded-2xl border px-2 py-4 text-center sm:gap-2 sm:px-4 sm:py-5 ${
@@ -21,7 +22,11 @@ export default function DiagramNode({
       <p className="text-sm font-semibold tracking-tight text-white sm:text-base">
         {title}
       </p>
-      <p className="text-xs text-zinc-400 sm:text-sm lg:whitespace-nowrap">
+      <p
+        className={`text-xs text-zinc-400 sm:text-sm ${
+          wrapSubtitle ? "" : "lg:whitespace-nowrap"
+        }`}
+      >
         {subtitle}
       </p>
     </div>

@@ -35,9 +35,56 @@ const estimationSteps: DiagramNodeElement[] = [
   },
 ];
 
+function VerticalEstimationPipeline() {
+  return (
+    <ol className="flex list-none flex-col lg:hidden">
+      {estimationSteps.map((step, index) => {
+        const isLastStep = index === estimationSteps.length - 1;
+
+        return (
+          <li key={step.title} className="w-full md:mx-auto md:max-w-md">
+            <DiagramNode {...step} />
+            {/* The arrow stays in normal flow, so it follows each node's height. */}
+            {isLastStep ? null : (
+              <Connector orientation="vertical" arrowHeadEnd />
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+function HorizontalEstimationPipeline() {
+  return (
+    /*
+      Desktop uses a single row, like the architecture diagram.
+      Each step keeps the same width, and the arrow sits in a fixed slot.
+    */
+    <ol className="hidden list-none lg:flex lg:items-stretch">
+      {estimationSteps.map((step, index) => {
+        const isLastStep = index === estimationSteps.length - 1;
+
+        return (
+          <li key={step.title} className="flex min-w-0 flex-1 items-stretch">
+            <div className="min-w-0 flex-1 [&>div]:h-full">
+              <DiagramNode {...step} wrapSubtitle />
+            </div>
+            <div className="flex w-12 shrink-0 items-center justify-center self-center px-1">
+              {isLastStep ? null : (
+                <Connector orientation="horizontal" arrowHeadEnd />
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 export default function AiEstimation() {
   return (
-    <div className="mt-12 sm:mt-16">
+    <div className="mt-12 sm:mt-16 ">
       <div className="mb-6 sm:mb-8">
         <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">
           AI-assisted estimation
@@ -50,27 +97,18 @@ export default function AiEstimation() {
       </div>
 
       <DiagramContainer>
-        <ol className="flex list-none flex-col">
-          {estimationSteps.map((step, index) => {
-            const isLastStep = index === estimationSteps.length - 1;
-
-            return (
-              <li key={step.title}>
-                <DiagramNode {...step} />
-                {/* The arrow stays in normal flow, so it follows each node's height. */}
-                {isLastStep ? null : (
-                  <Connector orientation="vertical" arrowHeadEnd />
-                )}
-              </li>
-            );
-          })}
-        </ol>
+        {/*
+          Mobile stays full width. Tablet keeps the vertical pipeline, but the
+          nodes stay compact and centred like the architecture diagram.
+        */}
+        <VerticalEstimationPipeline />
+        <HorizontalEstimationPipeline />
 
         <div className="mt-8 border-t border-white/10 pt-6">
           <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
             Example
           </p>
-          <div className="mt-3 flex items-center justify-between gap-2">
+          <div className="mt-3 flex items-center justify-between gap-2 md:mx-auto md:max-w-md lg:max-w-none">
             <p className="font-semibold whitespace-nowrap text-white">
               Password reset
             </p>

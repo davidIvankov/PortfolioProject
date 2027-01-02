@@ -1,5 +1,6 @@
 import Architecture from "./architecture/architecture";
 import AiEstimation from "./aiEstimation";
+import RealTimeUpdates from "./realTimeUpdates";
 
 export default function Engineering() {
   return (
@@ -18,8 +19,13 @@ export default function Engineering() {
           Engineering
         </p>
 
-        <Architecture />
-        <AiEstimation />
+        <div className="border-b border-white/10 pb-12 sm:pb-16">
+          <Architecture />
+        </div>
+        <div className="border-b border-white/10 pb-12 sm:pb-16">
+          <AiEstimation />
+        </div>
+        <RealTimeUpdates />
       </div>
     </section>
   );
