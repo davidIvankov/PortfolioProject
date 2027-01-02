@@ -1,11 +1,11 @@
-import type { ArchitectureElement } from "@/app/case-studies/types/architectureElement";
+import { DiagramNodeElement } from "./diagramTypes";
 
-export default function ArchitectureNode({
+export default function DiagramNode({
   icon: Icon,
   title,
   subtitle,
   highlighted = false,
-}: ArchitectureElement) {
+}: DiagramNodeElement) {
   return (
     <div
       className={`flex w-full flex-col items-center justify-center gap-1.5 rounded-2xl border px-2 py-4 text-center sm:gap-2 sm:px-4 sm:py-5 ${

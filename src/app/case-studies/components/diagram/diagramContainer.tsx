@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export default function ArchitectureContainer({
+export default function DiagramContainer({
   children,
 }: {
   children: ReactNode;

@@ -1,4 +1,5 @@
-import ArchitectureDiagram from "./architectureDiagram";
+import Architecture from "./architecture/architecture";
+import AiEstimation from "./aiEstimation";
 
 export default function Engineering() {
   return (
@@ -13,21 +14,12 @@ export default function Engineering() {
       />
 
       <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-12 sm:py-20 lg:py-24">
-        <div className="mb-10 sm:mb-12">
-          <p className="bg-linear-to-r from-indigo-400 via-violet-300 to-violet-200 bg-clip-text text-sm font-semibold uppercase tracking-widest text-transparent">
-            Engineering
-          </p>
+        <p className="bg-linear-to-r from-indigo-400 via-violet-300 to-violet-200 bg-clip-text text-sm font-semibold uppercase tracking-widest text-transparent">
+          Engineering
+        </p>
 
-          <h2
-            id="engineering-heading"
-            className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl"
-          >
-            System architecture
-            <span className="text-violet-400">.</span>
-          </h2>
-        </div>
-
-        <ArchitectureDiagram />
+        <Architecture />
+        <AiEstimation />
       </div>
     </section>
   );
